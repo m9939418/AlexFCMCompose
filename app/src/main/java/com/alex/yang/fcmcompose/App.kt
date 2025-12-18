@@ -1,6 +1,7 @@
 package com.alex.yang.fcmcompose
 
 import android.app.Application
+import com.alex.yang.fcmcompose.core.notification.NotificationChannelInitializer
 import dagger.hilt.android.HiltAndroidApp
 
 /**
@@ -9,4 +10,9 @@ import dagger.hilt.android.HiltAndroidApp
  *
  */
 @HiltAndroidApp
-class App : Application()
+class App : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        NotificationChannelInitializer().init(this)
+    }
+}
